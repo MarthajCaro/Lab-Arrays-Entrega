@@ -85,3 +85,48 @@ if (resultado.length === 0) {
         console.log(`${plato.nombre} - $${plato.precio}`);
     });
 }
+
+
+const total = pedido.reduce((acum, plato) => acum + plato.precio, 0);
+
+const iva = total * 0.19;
+const totalConIva = total + iva;
+
+console.log("\nCUENTA:");
+console.log(`Subtotal: $${total}`);
+console.log(`IVA (19%): $${iva}`);
+console.log(`TOTAL A PAGAR: $${totalConIva}`);
+
+const pedidoUsuario = [];
+let opcion;
+
+do {
+    console.log("\nMENÚ:");
+    menu.forEach((plato, index) => {
+        console.log(`${index} - ${plato.nombre} - $${plato.precio}`);
+    });
+
+    opcion = prompt("Elige un número de plato (o 'salir'): ");
+
+    if (opcion !== "salir") {
+        const index = parseInt(opcion);
+
+        if (!isNaN(index) && menu[index]) {
+            pedidoUsuario.push(menu[index]);
+            console.log("Plato agregado:", menu[index].nombre);
+
+            console.log("Pedido actual:");
+            pedidoUsuario.forEach(p => {
+                console.log(p.nombre);
+    })
+        } else {
+            console.log(" Opción inválida");
+        }
+    }
+
+} while (opcion !== "salir");
+
+console.log("\nPEDIDO FINAL:");
+pedidoUsuario.forEach(plato => {
+    console.log(`${plato.nombre} - $${plato.precio}`);
+});
